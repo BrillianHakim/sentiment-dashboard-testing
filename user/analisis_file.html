@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analisis File – Dashboard User</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','sans-serif']}}}}</script>
+</head>
+<body class="font-sans bg-gray-50 text-gray-900">
+<aside class="fixed top-0 left-0 bottom-0 w-56 bg-white border-r border-gray-200 flex flex-col z-50">
+  <div class="px-5 py-6 border-b border-gray-200"><p class="font-extrabold text-blue-600 text-lg">Analisis Sentimen</p><p class="text-[11px] text-gray-400 mt-0.5">Dashboard User</p></div>
+  <nav class="flex-1 px-3 py-3 space-y-0.5">
+    <a href="./beranda.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Beranda</a>
+    <a href="./analisis_file.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium bg-blue-50 text-blue-600 font-semibold"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Analisis File</a>
+    <a href="./prediksi_teks.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Prediksi Teks</a>
+    <a href="./hasil_riset.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Hasil Riset</a>
+  </nav>
+  <div class="px-3 pb-6"><a href="../index.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-red-500 hover:bg-red-50 transition-colors w-full"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</a></div>
+</aside>
+<header class="fixed top-0 left-56 right-0 h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 z-40">
+  <span class="text-sm text-gray-400 font-medium">Analisis File</span>
+  <div class="flex items-center gap-3"><div class="text-right leading-tight"><div class="text-sm font-bold">Budi Santoso</div><div class="text-[11px] text-gray-400 uppercase tracking-wider">Mahasiswa</div></div><div class="w-9 h-9 rounded-full bg-green-600 text-white text-xs font-bold flex items-center justify-center">BS</div></div>
+</header>
+<main class="ml-56 mt-16 p-8 min-h-[calc(100vh-4rem)]">
+  <div class="mb-7"><h1 class="text-2xl font-extrabold tracking-tight">Analisis File</h1><p class="text-gray-400 text-sm mt-1">Upload file Excel atau CSV untuk dianalisis sentimennya secara otomatis</p></div>
+  <div class="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-5">
+    <div class="space-y-5">
+      <!-- Upload -->
+      <div class="bg-white border border-gray-200 rounded-xl p-6">
+        <p class="font-bold mb-1">Upload File Dataset</p>
+        <p class="text-gray-400 text-xs mb-4">Format: CSV atau Excel · Kolom wajib: teks/ulasan</p>
+        <div id="dropZone" class="border-2 border-dashed border-gray-200 rounded-xl p-8 text-center cursor-pointer hover:border-blue-400 hover:bg-blue-50/40 transition-all" onclick="document.getElementById('fileInput').click()" ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+          <div id="dropContent"><div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mx-auto mb-3"><svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div><p class="font-semibold text-gray-700 text-sm mb-1">Drag & drop file ke sini</p><p class="text-gray-400 text-xs">atau <span class="text-blue-600 font-semibold">klik untuk pilih file</span></p><p class="text-gray-300 text-xs mt-2">CSV, XLSX, XLS</p></div>
+          <div id="fileSelected" class="hidden"><div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-3"><svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><p id="fileName" class="font-semibold text-gray-800 text-sm mb-1"></p><p id="fileSize" class="text-gray-400 text-xs"></p><button type="button" onclick="clearFile(event)" class="mt-2 text-xs text-red-500 hover:underline">Ganti file</button></div>
+        </div>
+        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" class="hidden" onchange="setFile(this.files[0])"/>
+        <div id="alertFile" class="hidden mt-4 flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium"></div>
+        <button id="btnAnalisis" onclick="doAnalisis()" class="mt-5 flex items-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-sm transition disabled:opacity-40" disabled>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Analisis Sekarang
+        </button>
+      </div>
+      <!-- Hasil -->
+      <div id="hasilSection" class="hidden bg-white border border-gray-200 rounded-xl p-6">
+        <div class="grid grid-cols-4 gap-3 mb-5">
+          <div class="bg-gray-50 rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Total</p><p class="text-xl font-extrabold text-gray-800">120</p></div>
+          <div class="bg-green-50 rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Positif</p><p class="text-xl font-extrabold text-green-600">74</p></div>
+          <div class="bg-red-50 rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Negatif</p><p class="text-xl font-extrabold text-red-600">32</p></div>
+          <div class="bg-yellow-50 rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Netral</p><p class="text-xl font-extrabold text-yellow-500">14</p></div>
+        </div>
+        <div class="mb-5"><canvas id="chartHasil" height="120"></canvas></div>
+        <div class="flex gap-2 mb-5">
+          <button onclick="downloadCSV()" class="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg text-xs transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download CSV</button>
+        </div>
+        <p class="font-bold text-sm mb-3">Hasil Prediksi per Baris</p>
+        <div class="overflow-auto rounded-lg border border-gray-100 max-h-96">
+          <table class="w-full text-xs">
+            <thead class="sticky top-0"><tr class="bg-gray-50 border-b border-gray-100"><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-8">#</th><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase">Teks Ulasan</th><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-28">Prediksi Sentimen</th><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-20">Confidence</th></tr></thead>
+            <tbody id="tabelHasil" class="divide-y divide-gray-50"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- Info Panel -->
+    <div class="space-y-4">
+      <div class="bg-white border border-gray-200 rounded-xl p-5">
+        <p class="font-bold text-sm mb-3">Format File</p>
+        <div class="bg-gray-50 rounded-lg p-3 font-mono text-xs text-gray-600 mb-3"><p class="text-blue-600 font-bold">teks</p><p>Pantai ini sangat indah</p><p>Fasilitas kurang bagus</p><p>Biasa saja</p></div>
+        <p class="text-xs text-gray-400">Cukup <b>1 kolom teks</b> saja — tidak perlu kolom label</p>
+      </div>
+      <div class="bg-blue-50 border border-blue-100 rounded-xl p-5">
+        <p class="text-sm font-bold text-blue-700 mb-2">ℹ️ Cara Kerja</p>
+        <ul class="text-xs text-blue-600 space-y-1.5"><li>1. Upload file CSV/Excel kamu</li><li>2. Sistem preprocessing teks otomatis</li><li>3. Model SVM prediksi setiap baris</li><li>4. Lihat & download hasilnya</li></ul>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+  let chartInstance = null;
+  const mockHasil = [
+    {teks:'Pantai ini sangat indah dan bersih banget', prediksi:'positif', confidence:94},
+    {teks:'Banyak sampah di pinggir pantai', prediksi:'negatif', confidence:88},
+    {teks:'Pantainya biasa saja tidak ada yang spesial', prediksi:'netral', confidence:71},
+    {teks:'Sunset di sini luar biasa indah sekali', prediksi:'positif', confidence:96},
+    {teks:'Toilet umum sangat kotor dan bau', prediksi:'negatif', confidence:91},
+    {teks:'Ombaknya lumayan untuk berenang', prediksi:'netral', confidence:68},
+    {teks:'Recommended banget buat foto foto', prediksi:'positif', confidence:89},
+    {teks:'Parkir sangat sempit dan mahal', prediksi:'negatif', confidence:85},
+  ];
+
+  function handleDrop(e) { e.preventDefault(); if(e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); }
+
+  function setFile(f) {
+    if (!f) return;
+    document.getElementById('dropContent').classList.add('hidden');
+    document.getElementById('fileSelected').classList.remove('hidden');
+    document.getElementById('fileName').textContent=f.name;
+    document.getElementById('fileSize').textContent=(f.size/1024).toFixed(1)+' KB';
+    document.getElementById('btnAnalisis').disabled=false;
+    document.getElementById('hasilSection').classList.add('hidden');
+  }
+
+  function clearFile(e) {
+    e.stopPropagation();
+    document.getElementById('fileInput').value='';
+    document.getElementById('dropContent').classList.remove('hidden');
+    document.getElementById('fileSelected').classList.add('hidden');
+    document.getElementById('btnAnalisis').disabled=true;
+    document.getElementById('hasilSection').classList.add('hidden');
+  }
+
+  function doAnalisis() {
+    const btn=document.getElementById('btnAnalisis');
+    btn.textContent='Memproses...'; btn.disabled=true;
+    setTimeout(() => {
+      btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Analisis Sekarang';
+      btn.disabled=false;
+      // Render chart
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(document.getElementById('chartHasil').getContext('2d'), {
+        type:'bar', data:{ labels:['Positif','Negatif','Netral'], datasets:[{ label:'Jumlah', data:[74,32,14], backgroundColor:['rgba(22,163,74,.8)','rgba(220,38,38,.8)','rgba(234,179,8,.8)'], borderRadius:6 }] },
+        options:{ responsive:true, plugins:{ legend:{ display:false } }, scales:{ x:{ grid:{ display:false } }, y:{ beginAtZero:true } } }
+      });
+      // Render tabel
+      const tbody=document.getElementById('tabelHasil'); tbody.innerHTML='';
+      mockHasil.forEach((row,i) => {
+        const pc=row.prediksi==='positif'?'bg-green-50 text-green-600':row.prediksi==='negatif'?'bg-red-50 text-red-600':'bg-yellow-50 text-yellow-600';
+        tbody.innerHTML+=`<tr class="hover:bg-gray-50"><td class="px-3 py-2 text-gray-300">${i+1}</td><td class="px-3 py-2 text-gray-600 max-w-xs"><p class="line-clamp-2">${row.teks}</p></td><td class="px-3 py-2"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${pc}">${row.prediksi}</span></td><td class="px-3 py-2 text-gray-500">${row.confidence}%</td></tr>`;
+      });
+      document.getElementById('hasilSection').classList.remove('hidden');
+    }, 1500);
+  }
+
+  function downloadCSV() {
+    const header='teks,prediksi,confidence\n';
+    const rows=mockHasil.map(r=>`"${r.teks}","${r.prediksi}","${r.confidence}%"`).join('\n');
+    const blob=new Blob(['\ufeff'+header+rows],{type:'text/csv;charset=utf-8;'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='hasil_analisis.csv'; a.click();
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hasil Riset – Analisis Sentimen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','sans-serif']}}}}</script>
+</head>
+<body class="font-sans bg-gray-50 text-gray-900">
+<aside class="fixed top-0 left-0 bottom-0 w-56 bg-white border-r border-gray-200 flex flex-col z-50">
+  <div class="px-5 py-6 text-blue-600 font-extrabold text-lg border-b border-gray-200">Analisis Sentimen</div>
+  <nav class="flex-1 px-3 py-3 space-y-0.5">
+    <a href="./dashboard.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    <a href="./upload.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload Data</a>
+    <a href="./update_data.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-15.357-2m15.357 2H15"/></svg>Update Data</a>
+    <a href="./preprocessing.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Preprocessing</a>
+    <a href="./svm.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Klasifikasi SVM</a>
+    <a href="./hasil_riset.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium bg-blue-50 text-blue-600 font-semibold"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Hasil Riset</a>
+  </nav>
+  <div class="px-3 pb-6"><a href="../index.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-red-500 hover:bg-red-50 transition-colors w-full"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</a></div>
+</aside>
+<header class="fixed top-0 left-56 right-0 h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 z-40">
+  <span class="text-sm text-gray-400 font-medium">Hasil Riset</span>
+  <a href="./profile.html" class="flex items-center gap-3 hover:opacity-80 transition"><div class="text-right leading-tight"><div class="text-sm font-bold">Admin Peneliti</div><div class="text-[11px] text-gray-400 uppercase tracking-wider">Admin</div></div><div class="w-9 h-9 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">AP</div></a>
+</header>
+<main class="ml-56 mt-16 p-8 min-h-[calc(100vh-4rem)]">
+  <div class="mb-7"><h1 class="text-2xl font-extrabold tracking-tight">Hasil Riset</h1><p class="text-gray-400 text-sm mt-1">Ringkasan data penelitian yang telah diinput dan diproses</p></div>
+
+  <!-- Stat Cards -->
+  <div class="grid grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+    <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow"><div class="w-11 h-11 bg-blue-50 rounded-lg flex items-center justify-center text-xl mb-4">📊</div><p class="text-[11px] font-bold tracking-widest text-gray-400 uppercase mb-2">Total Data</p><p class="text-3xl font-extrabold mb-2">1,250</p><p class="text-xs text-gray-400">3 dataset diupload</p></div>
+    <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow"><div class="w-11 h-11 bg-green-50 rounded-lg flex items-center justify-center text-xl mb-4">😊</div><p class="text-[11px] font-bold tracking-widest text-gray-400 uppercase mb-2">Positif</p><p class="text-3xl font-extrabold text-green-600 mb-2">780</p><p class="text-xs text-gray-400">62.4% dari total</p></div>
+    <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow"><div class="w-11 h-11 bg-red-50 rounded-lg flex items-center justify-center text-xl mb-4">😞</div><p class="text-[11px] font-bold tracking-widests text-gray-400 uppercase mb-2">Negatif</p><p class="text-3xl font-extrabold text-red-600 mb-2">320</p><p class="text-xs text-gray-400">25.6% dari total</p></div>
+    <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow"><div class="w-11 h-11 bg-yellow-50 rounded-lg flex items-center justify-center text-xl mb-4">😐</div><p class="text-[11px] font-bold tracking-widests text-gray-400 uppercase mb-2">Netral</p><p class="text-3xl font-extrabold text-yellow-500 mb-2">150</p><p class="text-xs text-gray-400">12.0% dari total</p></div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-5 mb-5">
+    <div class="bg-white border border-gray-200 rounded-xl p-6">
+      <p class="font-bold mb-0.5">Distribusi Sentimen</p><p class="text-gray-400 text-xs mb-6">Perbandingan jumlah data per label sentimen</p>
+      <div class="mb-5"><div class="flex justify-between text-sm mb-2"><span class="font-semibold">Positif <span class="text-gray-400 font-normal">(780 data)</span></span><span class="font-bold text-green-600">62.4%</span></div><div class="h-3 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-green-400 to-green-600 rounded-full" style="width:62.4%"></div></div></div>
+      <div class="mb-5"><div class="flex justify-between text-sm mb-2"><span class="font-semibold">Negatif <span class="text-gray-400 font-normal">(320 data)</span></span><span class="font-bold text-red-600">25.6%</span></div><div class="h-3 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-red-400 to-red-600 rounded-full" style="width:25.6%"></div></div></div>
+      <div class="mb-6"><div class="flex justify-between text-sm mb-2"><span class="font-semibold">Netral <span class="text-gray-400 font-normal">(150 data)</span></span><span class="font-bold text-yellow-500">12.0%</span></div><div class="h-3 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-yellow-300 to-yellow-500 rounded-full" style="width:12%"></div></div></div>
+      <div class="grid grid-cols-2 border-t border-gray-100 pt-5 gap-4">
+        <div class="bg-green-50 rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Sudah Preprocessing</p><p class="text-xl font-extrabold text-green-600">1,250</p></div>
+        <div class="bg-orange-50 rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Belum Preprocessing</p><p class="text-xl font-extrabold text-orange-500">0</p></div>
+      </div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-xl p-6">
+      <p class="font-bold mb-0.5">Proporsi Sentimen</p><p class="text-gray-400 text-xs mb-4">Diagram lingkaran distribusi label</p>
+      <canvas id="chartPie" height="220"></canvas>
+    </div>
+  </div>
+
+  <!-- Riwayat Dataset -->
+  <div class="bg-white border border-gray-200 rounded-xl p-6 mb-5">
+    <p class="font-bold mb-0.5">Riwayat Dataset</p><p class="text-gray-400 text-xs mb-4">Daftar semua dataset yang telah diupload</p>
+    <div class="overflow-x-auto rounded-lg border border-gray-100">
+      <table class="w-full text-sm">
+        <thead><tr class="bg-gray-50 border-b border-gray-100"><th class="px-4 py-2.5 text-left text-xs font-bold text-gray-400 uppercase">#</th><th class="px-4 py-2.5 text-left text-xs font-bold text-gray-400 uppercase">Nama Dataset</th><th class="px-4 py-2.5 text-center text-xs font-bold text-gray-400 uppercase">Total</th><th class="px-4 py-2.5 text-center text-xs font-bold text-gray-400 uppercase">Positif</th><th class="px-4 py-2.5 text-center text-xs font-bold text-gray-400 uppercase">Negatif</th><th class="px-4 py-2.5 text-center text-xs font-bold text-gray-400 uppercase">Netral</th><th class="px-4 py-2.5 text-left text-xs font-bold text-gray-400 uppercase">Tanggal Upload</th></tr></thead>
+        <tbody class="divide-y divide-gray-50">
+          <tr class="hover:bg-gray-50"><td class="px-4 py-3 text-gray-400 text-xs">1</td><td class="px-4 py-3 font-semibold text-gray-700">Dataset Pantai 2024</td><td class="px-4 py-3 text-center font-bold">500</td><td class="px-4 py-3 text-center"><span class="text-xs font-semibold bg-green-50 text-green-600 px-2 py-0.5 rounded-full">312</span></td><td class="px-4 py-3 text-center"><span class="text-xs font-semibold bg-red-50 text-red-600 px-2 py-0.5 rounded-full">128</span></td><td class="px-4 py-3 text-center"><span class="text-xs font-semibold bg-yellow-50 text-yellow-600 px-2 py-0.5 rounded-full">60</span></td><td class="px-4 py-3 text-xs text-gray-400">12 Jan 2025, 09:30</td></tr>
+          <tr class="hover:bg-gray-50"><td class="px-4 py-3 text-gray-400 text-xs">2</td><td class="px-4 py-3 font-semibold text-gray-700">Dataset Twitter 2024</td><td class="px-4 py-3 text-center font-bold">450</td><td class="px-4 py-3 text-center"><span class="text-xs font-semibold bg-green-50 text-green-600 px-2 py-0.5 rounded-full">280</span></td><td class="px-4 py-3 text-center"><span class="text-xs font-semibold bg-red-50 text-red-600 px-2 py-0.5 rounded-full">110</span></td><td class="px-4 py-3 text-center"><span class="text-xs font-semibold bg-yellow-50 text-yellow-600 px-2 py-0.5 rounded-full">60</span></td><td class="px-4 py-3 text-xs text-gray-400">15 Jan 2025, 14:22</td></tr>
+          <tr class="hover:bg-gray-50"><td class="px-4 py-3 text-gray-400 text-xs">3</td><td class="px-4 py-3 font-semibold text-gray-700">Dataset Google Maps</td><td class="px-4 py-3 text-center font-bold">300</td><td class="px-4 py-3 text-center"><span class="text-xs font-semibold bg-green-50 text-green-600 px-2 py-0.5 rounded-full">188</span></td><td class="px-4 py-3 text-center"><span class="text-xs font-semibold bg-red-50 text-red-600 px-2 py-0.5 rounded-full">82</span></td><td class="px-4 py-3 text-center"><span class="text-xs font-semibold bg-yellow-50 text-yellow-600 px-2 py-0.5 rounded-full">30</span></td><td class="px-4 py-3 text-xs text-gray-400">20 Jan 2025, 11:05</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Evaluasi Model -->
+  <div class="bg-white border border-gray-200 rounded-xl p-6 mb-5">
+    <p class="font-bold mb-0.5">Evaluasi Model SVM</p><p class="text-gray-400 text-xs mb-5">Hasil evaluasi classification report</p>
+    <div class="flex items-center gap-6 mb-6 p-4 bg-blue-50 rounded-xl">
+      <div class="text-center"><p class="text-[11px] font-bold text-gray-400 uppercase tracking-wide mb-1">Akurasi</p><p class="text-4xl font-extrabold text-blue-600">91.3%</p></div>
+      <div class="flex-1 grid grid-cols-2 gap-3">
+        <div class="bg-white rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold mb-1">Macro F1</p><p class="text-xl font-extrabold text-gray-700">0.9089</p></div>
+        <div class="bg-white rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold mb-1">Weighted F1</p><p class="text-xl font-extrabold text-gray-700">0.9134</p></div>
+      </div>
+    </div>
+    <div class="overflow-x-auto rounded-lg border border-gray-100">
+      <table class="w-full text-sm">
+        <thead><tr class="bg-gray-50 border-b border-gray-100"><th class="px-4 py-2.5 text-left text-xs font-bold text-gray-400 uppercase">Kelas</th><th class="px-4 py-2.5 text-center text-xs font-bold text-gray-400 uppercase">Precision</th><th class="px-4 py-2.5 text-center text-xs font-bold text-gray-400 uppercase">Recall</th><th class="px-4 py-2.5 text-center text-xs font-bold text-gray-400 uppercase">F1-Score</th><th class="px-4 py-2.5 text-center text-xs font-bold text-gray-400 uppercase">Support</th><th class="px-4 py-2.5 text-left text-xs font-bold text-gray-400 uppercase">F1 Visual</th></tr></thead>
+        <tbody class="divide-y divide-gray-50">
+          <tr class="hover:bg-gray-50"><td class="px-4 py-3"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0"></span><span class="font-semibold">Positive</span></div></td><td class="px-4 py-3 text-center font-mono text-xs">0.9312</td><td class="px-4 py-3 text-center font-mono text-xs">0.9401</td><td class="px-4 py-3 text-center"><span class="font-bold text-green-600">0.9356</span></td><td class="px-4 py-3 text-center text-gray-500">780</td><td class="px-4 py-3 min-w-[120px]"><div class="h-2 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-green-500 rounded-full" style="width:93.56%"></div></div></td></tr>
+          <tr class="hover:bg-gray-50"><td class="px-4 py-3"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span><span class="font-semibold">Negative</span></div></td><td class="px-4 py-3 text-center font-mono text-xs">0.9087</td><td class="px-4 py-3 text-center font-mono text-xs">0.8912</td><td class="px-4 py-3 text-center"><span class="font-bold text-red-600">0.8999</span></td><td class="px-4 py-3 text-center text-gray-500">320</td><td class="px-4 py-3 min-w-[120px]"><div class="h-2 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-red-500 rounded-full" style="width:89.99%"></div></div></td></tr>
+          <tr class="hover:bg-gray-50"><td class="px-4 py-3"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-yellow-500 shrink-0"></span><span class="font-semibold">Neutral</span></div></td><td class="px-4 py-3 text-center font-mono text-xs">0.8901</td><td class="px-4 py-3 text-center font-mono text-xs">0.8756</td><td class="px-4 py-3 text-center"><span class="font-bold text-yellow-500">0.8828</span></td><td class="px-4 py-3 text-center text-gray-500">150</td><td class="px-4 py-3 min-w-[120px]"><div class="h-2 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-yellow-400 rounded-full" style="width:88.28%"></div></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<script>
+  new Chart(document.getElementById('chartPie').getContext('2d'), {
+    type:'doughnut',
+    data:{ labels:['Positif','Negatif','Netral'], datasets:[{ data:[780,320,150], backgroundColor:['rgba(22,163,74,.8)','rgba(220,38,38,.8)','rgba(234,179,8,.8)'], borderWidth:3, borderColor:'#fff' }] },
+    options:{ responsive:true, plugins:{ legend:{ position:'bottom', labels:{ font:{ size:12 } } }, tooltip:{ callbacks:{ label: ctx => ` ${ctx.label}: ${ctx.raw.toLocaleString()} data` } } } }
+  });
+</script>
+</body>
+</html>
