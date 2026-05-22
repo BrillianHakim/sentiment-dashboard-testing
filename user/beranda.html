@@ -8,54 +8,146 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','sans-serif']}}}}</script>
+  <style>
+    #sidebarOverlay { transition: opacity .25s; }
+    #sidebar { transition: transform .25s cubic-bezier(.4,0,.2,1); }
+  </style>
 </head>
 <body class="font-sans bg-gray-50 text-gray-900">
-<aside class="fixed top-0 left-0 bottom-0 w-56 bg-white border-r border-gray-200 flex flex-col z-50">
-  <div class="px-5 py-6 border-b border-gray-200"><p class="font-extrabold text-blue-600 text-lg">Analisis Sentimen</p><p class="text-[11px] text-gray-400 mt-0.5">Dashboard User</p></div>
-  <nav class="flex-1 px-3 py-3 space-y-0.5">
-    <a href="./beranda.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium bg-blue-50 text-blue-600 font-semibold"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Beranda</a>
-    <a href="./analisis_file.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Analisis File</a>
-    <a href="./prediksi_teks.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Prediksi Teks</a>
-    <a href="./hasil_riset.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Hasil Riset</a>
-  </nav>
-  <div class="px-3 pb-6"><a href="../index.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-red-500 hover:bg-red-50 transition-colors w-full"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</a></div>
-</aside>
-<header class="fixed top-0 left-56 right-0 h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 z-40">
-  <span class="text-sm text-gray-400 font-medium">Beranda</span>
-  <div class="flex items-center gap-3"><div class="text-right leading-tight"><div class="text-sm font-bold">Budi Santoso</div><div class="text-[11px] text-gray-400 uppercase tracking-wider">Mahasiswa</div></div><div class="w-9 h-9 rounded-full bg-green-600 text-white text-xs font-bold flex items-center justify-center">BS</div></div>
-</header>
-<main class="ml-56 mt-16 p-8 min-h-[calc(100vh-4rem)]">
-  <div class="mb-7"><h1 class="text-2xl font-extrabold tracking-tight">Selamat Datang, Budi Santoso! 👋</h1><p class="text-gray-400 text-sm mt-1">Sistem Analisis Sentimen Kepuasan Pengunjung Wisata Pantai</p></div>
 
-  <!-- Stat Cards -->
-  <div class="grid grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
-    <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition"><div class="w-11 h-11 bg-blue-50 rounded-lg flex items-center justify-center text-xl mb-4">🎯</div><p class="text-[11px] font-bold tracking-widest text-gray-400 uppercase mb-2">Akurasi Model</p><p class="text-3xl font-extrabold text-blue-600">91.3%</p><p class="text-xs text-gray-400 mt-1">SVM + SMOTE</p></div>
-    <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition"><div class="w-11 h-11 bg-gray-50 rounded-lg flex items-center justify-center text-xl mb-4">📊</div><p class="text-[11px] font-bold tracking-widest text-gray-400 uppercase mb-2">Total Data</p><p class="text-3xl font-extrabold">1,250</p><p class="text-xs text-gray-400 mt-1">data penelitian</p></div>
-    <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition"><div class="w-11 h-11 bg-green-50 rounded-lg flex items-center justify-center text-xl mb-4">😊</div><p class="text-[11px] font-bold tracking-widest text-gray-400 uppercase mb-2">Positif</p><p class="text-3xl font-extrabold text-green-600">780</p><p class="text-xs text-gray-400 mt-1">62.4% dari total</p></div>
-    <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition"><div class="w-11 h-11 bg-red-50 rounded-lg flex items-center justify-center text-xl mb-4">😞</div><p class="text-[11px] font-bold tracking-widest text-gray-400 uppercase mb-2">Negatif</p><p class="text-3xl font-extrabold text-red-600">320</p><p class="text-xs text-gray-400 mt-1">25.6% dari total</p></div>
+<!-- Overlay mobile -->
+<div id="sidebarOverlay" class="fixed inset-0 bg-black/40 z-40 hidden opacity-0" onclick="closeSidebar()"></div>
+
+<!-- Sidebar -->
+<aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-64 md:w-56 bg-white border-r border-gray-200 flex flex-col z-50 -translate-x-full md:translate-x-0">
+  <div class="px-5 py-5 border-b border-gray-200 flex items-center justify-between">
+    <div>
+      <p class="font-extrabold text-blue-600 text-lg leading-tight">Analisis Sentimen</p>
+      <p class="text-[11px] text-gray-400 mt-0.5">Dashboard User</p>
+    </div>
+    <button onclick="closeSidebar()" class="md:hidden p-1.5 rounded-lg hover:bg-gray-100 text-gray-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <nav class="flex-1 px-3 py-3 space-y-0.5">
+    <a href="./beranda.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold bg-blue-50 text-blue-600">
+      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Beranda
+    </a>
+    <a href="./analisis_file.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Analisis File
+    </a>
+    <a href="./prediksi_teks.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Prediksi Teks
+    </a>
+    <a href="./hasil_riset.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Hasil Riset
+    </a>
+  </nav>
+  <div class="px-3 pb-6">
+    <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-red-500 hover:bg-red-50 transition-colors w-full">
+      <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout
+    </a>
+  </div>
+</aside>
+
+<!-- Topbar -->
+<header class="fixed top-0 left-0 md:left-56 right-0 h-14 md:h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 md:px-8 z-30">
+  <div class="flex items-center gap-3">
+    <button onclick="openSidebar()" class="md:hidden p-2 rounded-lg hover:bg-gray-100 text-gray-500">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <span class="text-sm font-bold text-gray-700 md:hidden">Beranda</span>
+    <span class="text-sm text-gray-400 font-medium hidden md:block">Beranda</span>
+  </div>
+  <div class="flex items-center gap-2.5">
+    <div class="text-right leading-tight hidden sm:block">
+      <div class="text-sm font-bold">User</div>
+      <div class="text-[11px] text-gray-400 uppercase tracking-wider">Mahasiswa</div>
+    </div>
+    <div class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-green-600 text-white text-xs font-bold flex items-center justify-center">User</div>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="md:ml-56 mt-14 md:mt-16 p-4 md:p-8">
+
+  <div class="mb-5 md:mb-7">
+    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">Selamat Datang, User! 👋</h1>
+    <p class="text-gray-400 text-xs md:text-sm mt-1">Sistem Analisis Sentimen Kepuasan Pengunjung Wisata Pantai</p>
   </div>
 
-  <!-- Chart + Menu Cepat -->
-  <div class="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-5">
-    <div class="bg-white border border-gray-200 rounded-xl p-6">
-      <p class="font-bold mb-0.5">Distribusi Sentimen</p><p class="text-gray-400 text-xs mb-5">Proporsi data penelitian berdasarkan label sentimen</p>
-      <div class="space-y-4 mb-6">
-        <div><div class="flex justify-between text-sm mb-1.5"><span class="font-semibold">Positif</span><span class="font-bold text-green-600">62.4%</span></div><div class="h-3 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-green-400 to-green-600 rounded-full" style="width:62.4%"></div></div></div>
-        <div><div class="flex justify-between text-sm mb-1.5"><span class="font-semibold">Negatif</span><span class="font-bold text-red-600">25.6%</span></div><div class="h-3 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-red-400 to-red-600 rounded-full" style="width:25.6%"></div></div></div>
-        <div><div class="flex justify-between text-sm mb-1.5"><span class="font-semibold">Netral</span><span class="font-bold text-yellow-500">12.0%</span></div><div class="h-3 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-yellow-300 to-yellow-500 rounded-full" style="width:12%"></div></div></div>
-      </div>
-      <div class="max-w-[300px] mx-auto"><canvas id="chartPie"></canvas></div>
+  <!-- Stat Cards -->
+  <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 md:gap-5 mb-4 md:mb-6">
+    <div class="bg-white border border-gray-200 rounded-xl p-3.5 md:p-6 hover:shadow-md transition">
+      <div class="w-9 h-9 md:w-11 md:h-11 bg-blue-50 rounded-lg flex items-center justify-center text-lg md:text-xl mb-2 md:mb-4">🎯</div>
+      <p class="text-[10px] md:text-[11px] font-bold tracking-widest text-gray-400 uppercase mb-1 md:mb-2">Akurasi Model</p>
+      <p class="text-2xl md:text-3xl font-extrabold text-blue-600">91.3%</p>
+      <p class="text-[11px] md:text-xs text-gray-400 mt-1">SVM + SMOTE</p>
     </div>
-    <div class="space-y-4">
-      <div class="bg-white border border-gray-200 rounded-xl p-5">
-        <p class="font-bold text-sm mb-4">Menu Utama</p>
-        <div class="space-y-3">
-          <a href="./analisis_file.html" class="flex items-center gap-3 p-3 bg-blue-50 hover:bg-blue-100 rounded-lg transition"><div class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center shrink-0"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div><p class="text-sm font-bold text-blue-700">Analisis File</p><p class="text-xs text-blue-500">Upload Excel/CSV → lihat hasil prediksi</p></div></a>
-          <a href="./prediksi_teks.html" class="flex items-center gap-3 p-3 bg-green-50 hover:bg-green-100 rounded-lg transition"><div class="w-9 h-9 bg-green-600 rounded-lg flex items-center justify-center shrink-0"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div><p class="text-sm font-bold text-green-700">Prediksi Teks</p><p class="text-xs text-green-500">Input 1 teks → lihat sentimennya</p></div></a>
-          <a href="./hasil_riset.html" class="flex items-center gap-3 p-3 bg-purple-50 hover:bg-purple-100 rounded-lg transition"><div class="w-9 h-9 bg-purple-600 rounded-lg flex items-center justify-center shrink-0"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div><p class="text-sm font-bold text-purple-700">Hasil Riset</p><p class="text-xs text-purple-500">Lihat hasil penelitian lengkap</p></div></a>
+    <div class="bg-white border border-gray-200 rounded-xl p-3.5 md:p-6 hover:shadow-md transition">
+      <div class="w-9 h-9 md:w-11 md:h-11 bg-gray-50 rounded-lg flex items-center justify-center text-lg md:text-xl mb-2 md:mb-4">📊</div>
+      <p class="text-[10px] md:text-[11px] font-bold tracking-widest text-gray-400 uppercase mb-1 md:mb-2">Total Data</p>
+      <p class="text-2xl md:text-3xl font-extrabold">1,250</p>
+      <p class="text-[11px] md:text-xs text-gray-400 mt-1">data penelitian</p>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-xl p-3.5 md:p-6 hover:shadow-md transition">
+      <div class="w-9 h-9 md:w-11 md:h-11 bg-green-50 rounded-lg flex items-center justify-center text-lg md:text-xl mb-2 md:mb-4">😊</div>
+      <p class="text-[10px] md:text-[11px] font-bold tracking-widest text-gray-400 uppercase mb-1 md:mb-2">Positif</p>
+      <p class="text-2xl md:text-3xl font-extrabold text-green-600">780</p>
+      <p class="text-[11px] md:text-xs text-gray-400 mt-1">62.4% dari total</p>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-xl p-3.5 md:p-6 hover:shadow-md transition">
+      <div class="w-9 h-9 md:w-11 md:h-11 bg-red-50 rounded-lg flex items-center justify-center text-lg md:text-xl mb-2 md:mb-4">😞</div>
+      <p class="text-[10px] md:text-[11px] font-bold tracking-widest text-gray-400 uppercase mb-1 md:mb-2">Negatif</p>
+      <p class="text-2xl md:text-3xl font-extrabold text-red-600">320</p>
+      <p class="text-[11px] md:text-xs text-gray-400 mt-1">25.6% dari total</p>
+    </div>
+  </div>
+
+  <!-- Chart + Menu -->
+  <div class="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-4 md:gap-5">
+
+    <div class="bg-white border border-gray-200 rounded-xl p-4 md:p-6">
+      <p class="font-bold text-sm md:text-base mb-0.5">Distribusi Sentimen</p>
+      <p class="text-gray-400 text-xs mb-4 md:mb-5">Proporsi data penelitian berdasarkan label sentimen</p>
+      <div class="space-y-3 md:space-y-4 mb-4 md:mb-6">
+        <div>
+          <div class="flex justify-between text-xs md:text-sm mb-1.5"><span class="font-semibold">Positif</span><span class="font-bold text-green-600">62.4%</span></div>
+          <div class="h-2.5 md:h-3 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-green-400 to-green-600 rounded-full" style="width:62.4%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs md:text-sm mb-1.5"><span class="font-semibold">Negatif</span><span class="font-bold text-red-600">25.6%</span></div>
+          <div class="h-2.5 md:h-3 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-red-400 to-red-600 rounded-full" style="width:25.6%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs md:text-sm mb-1.5"><span class="font-semibold">Netral</span><span class="font-bold text-yellow-500">12.0%</span></div>
+          <div class="h-2.5 md:h-3 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-yellow-300 to-yellow-500 rounded-full" style="width:12%"></div></div>
         </div>
       </div>
-      <div class="bg-blue-50 border border-blue-100 rounded-xl p-5">
+      <div class="max-w-[220px] md:max-w-[300px] mx-auto">
+        <canvas id="chartPie"></canvas>
+      </div>
+    </div>
+
+    <div class="space-y-3 md:space-y-4">
+      <div class="bg-white border border-gray-200 rounded-xl p-4 md:p-5">
+        <p class="font-bold text-sm mb-3 md:mb-4">Menu Utama</p>
+        <div class="space-y-2.5 md:space-y-3">
+          <a href="./analisis_file.html" class="flex items-center gap-3 p-3 bg-blue-50 hover:bg-blue-100 rounded-lg transition active:scale-[.98]">
+            <div class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center shrink-0"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <div><p class="text-sm font-bold text-blue-700">Analisis File</p><p class="text-xs text-blue-500">Upload Excel/CSV → lihat hasil prediksi</p></div>
+          </a>
+          <a href="./prediksi_teks.html" class="flex items-center gap-3 p-3 bg-green-50 hover:bg-green-100 rounded-lg transition active:scale-[.98]">
+            <div class="w-9 h-9 bg-green-600 rounded-lg flex items-center justify-center shrink-0"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+            <div><p class="text-sm font-bold text-green-700">Prediksi Teks</p><p class="text-xs text-green-500">Input 1 teks → lihat sentimennya</p></div>
+          </a>
+          <a href="./hasil_riset.html" class="flex items-center gap-3 p-3 bg-purple-50 hover:bg-purple-100 rounded-lg transition active:scale-[.98]">
+            <div class="w-9 h-9 bg-purple-600 rounded-lg flex items-center justify-center shrink-0"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <div><p class="text-sm font-bold text-purple-700">Hasil Riset</p><p class="text-xs text-purple-500">Lihat hasil penelitian lengkap</p></div>
+          </a>
+        </div>
+      </div>
+      <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 md:p-5">
         <p class="text-sm font-bold text-blue-700 mb-3">ℹ️ Info Model</p>
         <div class="space-y-2 text-xs text-blue-600">
           <div class="flex justify-between"><span>Algoritma</span><span class="font-semibold">SVM Linear</span></div>
@@ -67,12 +159,32 @@
     </div>
   </div>
 </main>
+
 <script>
   new Chart(document.getElementById('chartPie').getContext('2d'), {
     type:'doughnut',
     data:{ labels:['Positif','Negatif','Netral'], datasets:[{ data:[780,320,150], backgroundColor:['rgba(22,163,74,.8)','rgba(220,38,38,.8)','rgba(234,179,8,.8)'], borderWidth:3, borderColor:'#fff' }] },
-    options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ position:'bottom', labels:{ font:{size:12} } } } }
+    options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ position:'bottom', labels:{ font:{size:11} } } } }
   });
+
+  function openSidebar() {
+    const sb = document.getElementById('sidebar');
+    const ov = document.getElementById('sidebarOverlay');
+    sb.classList.remove('-translate-x-full');
+    ov.classList.remove('hidden');
+    requestAnimationFrame(() => ov.classList.remove('opacity-0'));
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSidebar() {
+    const sb = document.getElementById('sidebar');
+    const ov = document.getElementById('sidebarOverlay');
+    sb.classList.add('-translate-x-full');
+    ov.classList.add('opacity-0');
+    setTimeout(() => { ov.classList.add('hidden'); document.body.style.overflow = ''; }, 250);
+  }
+
+  window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeSidebar(); });
 </script>
 </body>
 </html>

@@ -7,96 +7,160 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','sans-serif']}}}}</script>
+  <style>
+    #sidebarOverlay { transition: opacity .25s; }
+    #sidebar { transition: transform .25s cubic-bezier(.4,0,.2,1); }
+  </style>
 </head>
 <body class="font-sans bg-gray-50 text-gray-900">
-<aside class="fixed top-0 left-0 bottom-0 w-56 bg-white border-r border-gray-200 flex flex-col z-50">
-  <div class="px-5 py-6 text-blue-600 font-extrabold text-lg border-b border-gray-200">Analisis Sentimen</div>
+
+<!-- Overlay mobile -->
+<div id="sidebarOverlay" class="fixed inset-0 bg-black/40 z-40 hidden opacity-0" onclick="closeSidebar()"></div>
+
+<!-- Sidebar -->
+<aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-64 md:w-56 bg-white border-r border-gray-200 flex flex-col z-50 -translate-x-full md:translate-x-0">
+  <div class="px-5 py-5 border-b border-gray-200 flex items-center justify-between">
+    <div>
+      <p class="font-extrabold text-blue-600 text-lg leading-tight">Analisis Sentimen</p>
+      <p class="text-[11px] text-gray-400 mt-0.5">Admin Panel</p>
+    </div>
+    <button onclick="closeSidebar()" class="md:hidden p-1.5 rounded-lg hover:bg-gray-100 text-gray-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
   <nav class="flex-1 px-3 py-3 space-y-0.5">
-    <a href="./dashboard.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
-    <a href="./upload.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload Data</a>
-    <a href="./update_data.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-15.357-2m15.357 2H15"/></svg>Update Data</a>
-    <a href="./preprocessing.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium bg-blue-50 text-blue-600 font-semibold"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Preprocessing</a>
-    <a href="./svm.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Klasifikasi SVM</a>
-    <a href="./hasil_riset.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Hasil Riset</a>
+    <a href="./dashboard.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    <a href="./upload.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload Data</a>
+    <a href="./update_data.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-15.357-2m15.357 2H15"/></svg>Update Data</a>
+    <a href="./preprocessing.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold bg-blue-50 text-blue-600"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Preprocessing</a>
+    <a href="./svm.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Klasifikasi SVM</a>
+    <a href="./hasil_riset.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Hasil Riset</a>
   </nav>
   <div class="px-3 pb-6"><a href="../index.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-red-500 hover:bg-red-50 transition-colors w-full"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</a></div>
 </aside>
-<header class="fixed top-0 left-56 right-0 h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 z-40">
-  <span class="text-sm text-gray-400 font-medium">Preprocessing</span>
-  <a href="./profile.html" class="flex items-center gap-3 hover:opacity-80 transition"><div class="text-right leading-tight"><div class="text-sm font-bold">Admin Peneliti</div><div class="text-[11px] text-gray-400 uppercase tracking-wider">Admin</div></div><div class="w-9 h-9 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">AP</div></a>
+
+<!-- Topbar -->
+<header class="fixed top-0 left-0 md:left-56 right-0 h-14 md:h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 md:px-8 z-30">
+  <div class="flex items-center gap-3">
+    <button onclick="openSidebar()" class="md:hidden p-2 rounded-lg hover:bg-gray-100 text-gray-500">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <span class="text-sm font-bold text-gray-700 md:hidden">Preprocessing</span>
+    <span class="text-sm text-gray-400 font-medium hidden md:block">Preprocessing</span>
+  </div>
+  <a href="./profile.html" class="flex items-center gap-2.5 hover:opacity-80 transition">
+    <div class="text-right leading-tight hidden sm:block"><div class="text-sm font-bold">Admin Peneliti</div><div class="text-[11px] text-gray-400 uppercase tracking-wider">Admin</div></div>
+    <div class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">AP</div>
+  </a>
 </header>
-<main class="ml-56 mt-16 p-8 min-h-[calc(100vh-4rem)]">
-  <div class="mb-7"><h1 class="text-2xl font-extrabold tracking-tight">Preprocessing Teks</h1><p class="text-gray-400 text-sm mt-1">Bersihkan dan normalisasi teks sebelum masuk tahap klasifikasi SVM</p></div>
-  <div class="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-5">
-    <div class="space-y-5">
+
+<!-- Main -->
+<main class="md:ml-56 mt-14 md:mt-16 p-4 md:p-8">
+  <div class="mb-5 md:mb-7">
+    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">Preprocessing Teks</h1>
+    <p class="text-gray-400 text-xs md:text-sm mt-1">Bersihkan dan normalisasi teks sebelum masuk tahap klasifikasi SVM</p>
+  </div>
+
+  <!-- Grid — stack di mobile, 2 kolom di desktop -->
+  <div class="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-4 md:gap-5">
+    <div class="space-y-4 md:space-y-5">
+
       <!-- Proses Dataset -->
-      <div class="bg-white border border-gray-200 rounded-xl p-6">
+      <div class="bg-white border border-gray-200 rounded-xl p-4 md:p-6">
         <p class="font-bold mb-0.5">Proses Dataset</p>
         <p class="text-gray-400 text-xs mb-4">Pilih dataset lalu jalankan preprocessing untuk semua data</p>
+
         <div class="mb-4">
           <label class="block text-sm font-semibold mb-1.5">Pilih Dataset</label>
-          <select id="datasetSelect" onchange="onDatasetChange()" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition appearance-none bg-white">
+          <select id="datasetSelect" onchange="onDatasetChange()"
+                  class="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition appearance-none bg-white">
             <option value="">-- Pilih dataset --</option>
             <option value="1">Dataset Pantai 2024 (500 baris)</option>
             <option value="2">Dataset Twitter 2024 (450 baris)</option>
             <option value="3">Dataset Google Maps (300 baris)</option>
           </select>
         </div>
-        <div id="datasetInfo" class="hidden mb-4 grid grid-cols-3 gap-3">
-          <div class="bg-gray-50 rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Total</p><p id="infoTotal" class="text-xl font-extrabold text-gray-800">-</p></div>
-          <div class="bg-green-50 rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Sudah Diproses</p><p id="infoDone" class="text-xl font-extrabold text-green-600">-</p></div>
-          <div class="bg-orange-50 rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Belum Diproses</p><p id="infoPending" class="text-xl font-extrabold text-orange-500">-</p></div>
+
+        <!-- Info stats -->
+        <div id="datasetInfo" class="hidden mb-4 grid grid-cols-3 gap-2 md:gap-3">
+          <div class="bg-gray-50 rounded-lg p-2.5 md:p-3 text-center"><p class="text-[10px] md:text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Total</p><p id="infoTotal" class="text-lg md:text-xl font-extrabold text-gray-800">-</p></div>
+          <div class="bg-green-50 rounded-lg p-2.5 md:p-3 text-center"><p class="text-[10px] md:text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Diproses</p><p id="infoDone" class="text-lg md:text-xl font-extrabold text-green-600">-</p></div>
+          <div class="bg-orange-50 rounded-lg p-2.5 md:p-3 text-center"><p class="text-[10px] md:text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Belum</p><p id="infoPending" class="text-lg md:text-xl font-extrabold text-orange-500">-</p></div>
         </div>
+
+        <!-- Progress bar -->
         <div id="progressWrap" class="hidden mb-4">
-          <div class="flex justify-between text-xs font-semibold text-gray-500 mb-1.5"><span id="progressLabel">Memproses...</span><span id="progressPct">0%</span></div>
-          <div class="h-2.5 bg-gray-100 rounded-full overflow-hidden"><div id="progressBar" class="h-full bg-gradient-to-r from-blue-400 to-blue-600 rounded-full transition-all duration-300" style="width:0%"></div></div>
+          <div class="flex justify-between text-xs font-semibold text-gray-500 mb-1.5">
+            <span id="progressLabel">Memproses...</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="h-2.5 bg-gray-100 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-blue-400 to-blue-600 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
         </div>
+
         <div id="runAlert" class="hidden mb-4 flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium"></div>
-        <div class="flex gap-2 flex-wrap">
-          <button id="btnRun" onclick="runPreprocessing()" class="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-sm transition disabled:opacity-40" disabled>
+
+        <!-- Tombol — full width di mobile -->
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button id="btnRun" onclick="runPreprocessing()"
+                  class="flex items-center justify-center gap-2 px-5 py-3 md:py-2.5 bg-blue-600 hover:bg-blue-700 active:scale-[.98] text-white font-bold rounded-lg text-sm transition disabled:opacity-40"
+                  disabled>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             Jalankan Preprocessing
           </button>
-          <button id="btnDownloadCSV" class="hidden flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg text-sm transition">
+          <button id="btnDownloadCSV"
+                  class="hidden flex items-center justify-center gap-2 px-4 py-3 md:py-2.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg text-sm transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Download CSV
           </button>
         </div>
       </div>
 
-      <!-- Tabel Perbandingan -->
-      <div id="comparisonSection" class="hidden bg-white border border-gray-200 rounded-xl p-6">
-        <div class="flex items-center justify-between mb-4">
-          <div><p class="font-bold">Perbandingan Sebelum & Sesudah</p><p class="text-gray-400 text-xs mt-0.5">Semua data · scroll untuk melihat selengkapnya</p></div>
-          <span class="text-xs font-semibold bg-green-50 text-green-600 px-3 py-1 rounded-full">500 / 500 data diproses</span>
+      <!-- Tabel Perbandingan — scroll horizontal mobile -->
+      <div id="comparisonSection" class="hidden bg-white border border-gray-200 rounded-xl p-4 md:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <p class="font-bold text-sm md:text-base">Perbandingan Sebelum & Sesudah</p>
+            <p class="text-gray-400 text-xs mt-0.5">Semua data · scroll untuk melihat selengkapnya</p>
+          </div>
+          <span class="text-xs font-semibold bg-green-50 text-green-600 px-3 py-1 rounded-full w-fit">500 / 500 diproses</span>
         </div>
-        <div class="overflow-auto rounded-lg border border-gray-100 max-h-96">
-          <table class="w-full text-xs">
-            <thead class="sticky top-0"><tr class="bg-gray-50 border-b border-gray-100"><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-8">#</th><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase">Teks Asli</th><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase">Hasil Preprocessing</th><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-20">Label</th><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-20">Status</th></tr></thead>
+        <div class="overflow-auto rounded-lg border border-gray-100 max-h-80 md:max-h-96 -mx-1">
+          <table class="w-full text-xs min-w-[480px]">
+            <thead class="sticky top-0">
+              <tr class="bg-gray-50 border-b border-gray-100">
+                <th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-8">#</th>
+                <th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase">Teks Asli</th>
+                <th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase">Hasil Preprocessing</th>
+                <th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-20">Label</th>
+                <th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-20">Status</th>
+              </tr>
+            </thead>
             <tbody class="divide-y divide-gray-50">
-              <tr class="hover:bg-gray-50"><td class="px-3 py-2.5 text-gray-300">1</td><td class="px-3 py-2.5 text-gray-500 max-w-[180px]"><p class="line-clamp-2">Pantai ini BAGUS bgt!! ga worth tiket mahal 20rb 😊</p></td><td class="px-3 py-2.5 text-gray-800 font-medium max-w-[180px]"><p class="line-clamp-2">pantai bagus worth tiket mahal</p></td><td class="px-3 py-2.5"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-50 text-green-600">positif</span></td><td class="px-3 py-2.5"><span class="text-[10px] bg-green-50 text-green-600 font-semibold px-2 py-0.5 rounded-full">✓ Done</span></td></tr>
-              <tr class="hover:bg-gray-50"><td class="px-3 py-2.5 text-gray-300">2</td><td class="px-3 py-2.5 text-gray-500 max-w-[180px]"><p class="line-clamp-2">Sampahnya banyak banget, jorok parah!!</p></td><td class="px-3 py-2.5 text-gray-800 font-medium max-w-[180px]"><p class="line-clamp-2">sampah banyak jorok</p></td><td class="px-3 py-2.5"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-600">negatif</span></td><td class="px-3 py-2.5"><span class="text-[10px] bg-green-50 text-green-600 font-semibold px-2 py-0.5 rounded-full">✓ Done</span></td></tr>
-              <tr class="hover:bg-gray-50"><td class="px-3 py-2.5 text-gray-300">3</td><td class="px-3 py-2.5 text-gray-500 max-w-[180px]"><p class="line-clamp-2">biasa aja sih pantainya, ga ada yang spesial</p></td><td class="px-3 py-2.5 text-gray-800 font-medium max-w-[180px]"><p class="line-clamp-2">pantai spesial</p></td><td class="px-3 py-2.5"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-yellow-50 text-yellow-600">netral</span></td><td class="px-3 py-2.5"><span class="text-[10px] bg-green-50 text-green-600 font-semibold px-2 py-0.5 rounded-full">✓ Done</span></td></tr>
+              <tr class="hover:bg-gray-50"><td class="px-3 py-2.5 text-gray-300">1</td><td class="px-3 py-2.5 text-gray-500"><p class="line-clamp-2">Pantai ini BAGUS bgt!! ga worth tiket mahal 20rb 😊</p></td><td class="px-3 py-2.5 text-gray-800 font-medium"><p class="line-clamp-2">pantai bagus worth tiket mahal</p></td><td class="px-3 py-2.5"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-50 text-green-600">positif</span></td><td class="px-3 py-2.5"><span class="text-[10px] bg-green-50 text-green-600 font-semibold px-2 py-0.5 rounded-full">✓ Done</span></td></tr>
+              <tr class="hover:bg-gray-50"><td class="px-3 py-2.5 text-gray-300">2</td><td class="px-3 py-2.5 text-gray-500"><p class="line-clamp-2">Sampahnya banyak banget, jorok parah!!</p></td><td class="px-3 py-2.5 text-gray-800 font-medium"><p class="line-clamp-2">sampah banyak jorok</p></td><td class="px-3 py-2.5"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-600">negatif</span></td><td class="px-3 py-2.5"><span class="text-[10px] bg-green-50 text-green-600 font-semibold px-2 py-0.5 rounded-full">✓ Done</span></td></tr>
+              <tr class="hover:bg-gray-50"><td class="px-3 py-2.5 text-gray-300">3</td><td class="px-3 py-2.5 text-gray-500"><p class="line-clamp-2">biasa aja sih pantainya, ga ada yang spesial</p></td><td class="px-3 py-2.5 text-gray-800 font-medium"><p class="line-clamp-2">pantai spesial</p></td><td class="px-3 py-2.5"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-yellow-50 text-yellow-600">netral</span></td><td class="px-3 py-2.5"><span class="text-[10px] bg-green-50 text-green-600 font-semibold px-2 py-0.5 rounded-full">✓ Done</span></td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </div>
 
-    <!-- Kanan -->
-    <div class="space-y-5">
-      <div class="bg-white border border-gray-200 rounded-xl p-5">
-        <p class="font-bold text-sm mb-4">Alur Pipeline</p>
+    <!-- Panel Kanan — muncul di bawah di mobile -->
+    <div class="space-y-3 md:space-y-5">
+      <div class="bg-white border border-gray-200 rounded-xl p-4 md:p-5">
+        <p class="font-bold text-sm mb-3 md:mb-4">Alur Pipeline</p>
         <div class="space-y-0">
-          <div class="flex gap-3 items-center py-3 border-b border-gray-50"><div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center text-base shrink-0">🔡</div><div><p class="text-sm font-semibold">Case Folding</p><p class="text-[11px] text-gray-400">Mengubah semua teks menjadi huruf kecil</p></div></div>
-          <div class="flex gap-3 items-center py-3 border-b border-gray-50"><div class="w-8 h-8 bg-orange-50 rounded-lg flex items-center justify-center text-base shrink-0">🧹</div><div><p class="text-sm font-semibold">Cleaning</p><p class="text-[11px] text-gray-400">Hapus mention, tanda baca, angka, hashtag</p></div></div>
-          <div class="flex gap-3 items-center py-3 border-b border-gray-50"><div class="w-8 h-8 bg-purple-50 rounded-lg flex items-center justify-center text-base shrink-0">📖</div><div><p class="text-sm font-semibold">Normalisasi Slang</p><p class="text-[11px] text-gray-400">Mengubah kata tidak baku menjadi baku</p></div></div>
-          <div class="flex gap-3 items-center py-3 border-b border-gray-50"><div class="w-8 h-8 bg-teal-50 rounded-lg flex items-center justify-center text-base shrink-0">✂️</div><div><p class="text-sm font-semibold">Tokenisasi</p><p class="text-[11px] text-gray-400">Memecah kalimat menjadi token kata</p></div></div>
-          <div class="flex gap-3 items-center py-3 border-b border-gray-50"><div class="w-8 h-8 bg-yellow-50 rounded-lg flex items-center justify-center text-base shrink-0">🚫</div><div><p class="text-sm font-semibold">Stopword Removal</p><p class="text-[11px] text-gray-400">Hapus kata umum yang tidak bermakna</p></div></div>
-          <div class="flex gap-3 items-center py-3"><div class="w-8 h-8 bg-green-50 rounded-lg flex items-center justify-center text-base shrink-0">🌱</div><div><p class="text-sm font-semibold">Stemming</p><p class="text-[11px] text-gray-400">Mengubah kata berimbuhan ke kata dasar</p></div></div>
+          <div class="flex gap-3 items-center py-2.5 md:py-3 border-b border-gray-50"><div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center text-sm shrink-0">🔡</div><div><p class="text-xs md:text-sm font-semibold">Case Folding</p><p class="text-[11px] text-gray-400">Mengubah semua teks menjadi huruf kecil</p></div></div>
+          <div class="flex gap-3 items-center py-2.5 md:py-3 border-b border-gray-50"><div class="w-8 h-8 bg-orange-50 rounded-lg flex items-center justify-center text-sm shrink-0">🧹</div><div><p class="text-xs md:text-sm font-semibold">Cleaning</p><p class="text-[11px] text-gray-400">Hapus mention, tanda baca, angka, hashtag</p></div></div>
+          <div class="flex gap-3 items-center py-2.5 md:py-3 border-b border-gray-50"><div class="w-8 h-8 bg-purple-50 rounded-lg flex items-center justify-center text-sm shrink-0">📖</div><div><p class="text-xs md:text-sm font-semibold">Normalisasi Slang</p><p class="text-[11px] text-gray-400">Mengubah kata tidak baku menjadi baku</p></div></div>
+          <div class="flex gap-3 items-center py-2.5 md:py-3 border-b border-gray-50"><div class="w-8 h-8 bg-teal-50 rounded-lg flex items-center justify-center text-sm shrink-0">✂️</div><div><p class="text-xs md:text-sm font-semibold">Tokenisasi</p><p class="text-[11px] text-gray-400">Memecah kalimat menjadi token kata</p></div></div>
+          <div class="flex gap-3 items-center py-2.5 md:py-3 border-b border-gray-50"><div class="w-8 h-8 bg-yellow-50 rounded-lg flex items-center justify-center text-sm shrink-0">🚫</div><div><p class="text-xs md:text-sm font-semibold">Stopword Removal</p><p class="text-[11px] text-gray-400">Hapus kata umum yang tidak bermakna</p></div></div>
+          <div class="flex gap-3 items-center py-2.5 md:py-3"><div class="w-8 h-8 bg-green-50 rounded-lg flex items-center justify-center text-sm shrink-0">🌱</div><div><p class="text-xs md:text-sm font-semibold">Stemming</p><p class="text-[11px] text-gray-400">Mengubah kata berimbuhan ke kata dasar</p></div></div>
         </div>
       </div>
-      <div class="bg-blue-50 border border-blue-100 rounded-xl p-5">
+      <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 md:p-5">
         <p class="text-sm font-bold text-blue-700 mb-2">💡 Tips</p>
         <ul class="text-xs text-blue-600 space-y-1.5">
           <li>• Stemming butuh waktu lebih lama untuk data besar</li>
@@ -107,6 +171,7 @@
     </div>
   </div>
 </main>
+
 <script>
   const mockData = {
     '1': { total: 500, done: 500 },
@@ -160,6 +225,21 @@
       setTimeout(() => document.getElementById('progressWrap').classList.add('hidden'), 2000);
     }, 2500);
   }
+
+  function openSidebar() {
+    const sb = document.getElementById('sidebar'), ov = document.getElementById('sidebarOverlay');
+    sb.classList.remove('-translate-x-full');
+    ov.classList.remove('hidden');
+    requestAnimationFrame(() => ov.classList.remove('opacity-0'));
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+    const sb = document.getElementById('sidebar'), ov = document.getElementById('sidebarOverlay');
+    sb.classList.add('-translate-x-full');
+    ov.classList.add('opacity-0');
+    setTimeout(() => { ov.classList.add('hidden'); document.body.style.overflow = ''; }, 250);
+  }
+  window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeSidebar(); });
 </script>
 </body>
 </html>

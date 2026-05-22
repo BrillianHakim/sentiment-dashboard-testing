@@ -5,41 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Klasifikasi SVM – Analisis Sentimen</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','sans-serif']}}}}</script>
+  <style>
+    #sidebarOverlay { transition: opacity .25s; }
+    #sidebar { transition: transform .25s cubic-bezier(.4,0,.2,1); }
+  </style>
 </head>
 <body class="font-sans bg-gray-50 text-gray-900">
-<aside class="fixed top-0 left-0 bottom-0 w-56 bg-white border-r border-gray-200 flex flex-col z-50">
-  <div class="px-5 py-6 text-blue-600 font-extrabold text-lg border-b border-gray-200">Analisis Sentimen</div>
+
+<!-- Overlay mobile -->
+<div id="sidebarOverlay" class="fixed inset-0 bg-black/40 z-40 hidden opacity-0" onclick="closeSidebar()"></div>
+
+<!-- Sidebar -->
+<aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-64 md:w-56 bg-white border-r border-gray-200 flex flex-col z-50 -translate-x-full md:translate-x-0">
+  <div class="px-5 py-5 border-b border-gray-200 flex items-center justify-between">
+    <div>
+      <p class="font-extrabold text-blue-600 text-lg leading-tight">Analisis Sentimen</p>
+      <p class="text-[11px] text-gray-400 mt-0.5">Admin Panel</p>
+    </div>
+    <button onclick="closeSidebar()" class="md:hidden p-1.5 rounded-lg hover:bg-gray-100 text-gray-400">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
   <nav class="flex-1 px-3 py-3 space-y-0.5">
-    <a href="./dashboard.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
-    <a href="./upload.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload Data</a>
-    <a href="./update_data.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-15.357-2m15.357 2H15"/></svg>Update Data</a>
-    <a href="./preprocessing.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Preprocessing</a>
-    <a href="./svm.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium bg-blue-50 text-blue-600 font-semibold"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Klasifikasi SVM</a>
-    <a href="./hasil_riset.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Hasil Riset</a>
+    <a href="./dashboard.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    <a href="./upload.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload Data</a>
+    <a href="./update_data.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-15.357-2m15.357 2H15"/></svg>Update Data</a>
+    <a href="./preprocessing.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Preprocessing</a>
+    <a href="./svm.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold bg-blue-50 text-blue-600"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Klasifikasi SVM</a>
+    <a href="./hasil_riset.html" onclick="closeSidebar()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Hasil Riset</a>
   </nav>
   <div class="px-3 pb-6"><a href="../index.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold text-red-500 hover:bg-red-50 transition-colors w-full"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</a></div>
 </aside>
-<header class="fixed top-0 left-56 right-0 h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 z-40">
-  <span class="text-sm text-gray-400 font-medium">Klasifikasi SVM</span>
-  <a href="./profile.html" class="flex items-center gap-3 hover:opacity-80 transition"><div class="text-right leading-tight"><div class="text-sm font-bold">Admin Peneliti</div><div class="text-[11px] text-gray-400 uppercase tracking-wider">Admin</div></div><div class="w-9 h-9 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">AP</div></a>
-</header>
-<main class="ml-56 mt-16 p-8 min-h-[calc(100vh-4rem)]">
-  <div class="mb-7"><h1 class="text-2xl font-extrabold tracking-tight">Klasifikasi SVM</h1><p class="text-gray-400 text-sm mt-1">Support Vector Machine (Kernel Linear) + SMOTE</p></div>
 
-  <!-- Tab -->
-  <div class="flex gap-1 bg-gray-100 p-1 rounded-xl mb-6 w-fit">
-    <button onclick="switchTab('db')" id="tab-db" class="px-5 py-2 rounded-lg text-sm font-semibold transition bg-white shadow-sm text-blue-600">🗄️ Klasifikasi Data Web</button>
-    <button onclick="switchTab('prediksi')" id="tab-prediksi" class="px-5 py-2 rounded-lg text-sm font-semibold transition text-gray-500">🔍 Prediksi Teks Baru</button>
+<!-- Topbar -->
+<header class="fixed top-0 left-0 md:left-56 right-0 h-14 md:h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 md:px-8 z-30">
+  <div class="flex items-center gap-3">
+    <button onclick="openSidebar()" class="md:hidden p-2 rounded-lg hover:bg-gray-100 text-gray-500">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <span class="text-sm font-bold text-gray-700 md:hidden">Klasifikasi SVM</span>
+    <span class="text-sm text-gray-400 font-medium hidden md:block">Klasifikasi SVM</span>
+  </div>
+  <a href="./profile.html" class="flex items-center gap-2.5 hover:opacity-80 transition">
+    <div class="text-right leading-tight hidden sm:block"><div class="text-sm font-bold">Admin Peneliti</div><div class="text-[11px] text-gray-400 uppercase tracking-wider">Admin</div></div>
+    <div class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">AP</div>
+  </a>
+</header>
+
+<!-- Main -->
+<main class="md:ml-56 mt-14 md:mt-16 p-4 md:p-8">
+  <div class="mb-5 md:mb-7">
+    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">Klasifikasi SVM</h1>
+    <p class="text-gray-400 text-xs md:text-sm mt-1">Support Vector Machine (Kernel Linear) + SMOTE</p>
   </div>
 
-  <!-- Panel DB -->
+  <!-- Tab — scroll horizontal di HP kecil -->
+  <div class="overflow-x-auto mb-5 md:mb-6 -mx-1 px-1">
+    <div class="flex gap-1 bg-gray-100 p-1 rounded-xl w-fit min-w-full sm:min-w-0">
+      <button onclick="switchTab('db')" id="tab-db"
+              class="flex-1 sm:flex-none px-4 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition bg-white shadow-sm text-blue-600 whitespace-nowrap">
+        🗄️ Klasifikasi Data Web
+      </button>
+      <button onclick="switchTab('prediksi')" id="tab-prediksi"
+              class="flex-1 sm:flex-none px-4 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition text-gray-500 whitespace-nowrap">
+        🔍 Prediksi Teks Baru
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== PANEL DB ===== -->
   <div id="panel-db">
-    <div class="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-5">
-      <div class="space-y-5">
-        <div class="bg-white border border-gray-200 rounded-xl p-6">
+    <div class="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-4 md:gap-5">
+      <div class="space-y-4 md:space-y-5">
+
+        <!-- Klasifikasi Dataset -->
+        <div class="bg-white border border-gray-200 rounded-xl p-4 md:p-6">
           <p class="font-bold mb-1">Klasifikasi Dataset</p>
           <p class="text-gray-400 text-xs mb-4">Pilih dataset yang sudah dipreprocessing lalu jalankan klasifikasi</p>
           <div class="mb-4">
@@ -52,47 +94,64 @@
             </select>
           </div>
           <div id="dbAlert" class="hidden mb-4 flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium"></div>
-          <div class="flex gap-2 flex-wrap">
-            <button id="btnKlasifikasi" onclick="runKlasifikasi()" class="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-sm transition">
+          <!-- Tombol full width di mobile -->
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button id="btnKlasifikasi" onclick="runKlasifikasi()"
+                    class="flex items-center justify-center gap-2 px-5 py-3 md:py-2.5 bg-blue-600 hover:bg-blue-700 active:scale-[.98] text-white font-bold rounded-lg text-sm transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               Jalankan Klasifikasi
             </button>
-            <button id="btnDlCSV" class="hidden flex items-center gap-2 px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg text-sm transition">
+            <button id="btnDlCSV"
+                    class="hidden flex items-center justify-center gap-2 px-4 py-3 md:py-2.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg text-sm transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Download CSV
             </button>
           </div>
         </div>
-        <div id="dbHasilSection" class="hidden bg-white border border-gray-200 rounded-xl p-6">
+
+        <!-- Hasil Klasifikasi -->
+        <div id="dbHasilSection" class="hidden bg-white border border-gray-200 rounded-xl p-4 md:p-6">
           <p class="font-bold mb-4">Hasil Klasifikasi</p>
-          <div class="grid grid-cols-3 gap-3 mb-5">
-            <div class="bg-blue-50 rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Akurasi</p><p id="dbAkurasi" class="text-xl font-extrabold text-blue-600">91.3%</p></div>
-            <div class="bg-green-50 rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Benar</p><p id="dbBenar" class="text-xl font-extrabold text-green-600">456</p></div>
-            <div class="bg-red-50 rounded-lg p-3 text-center"><p class="text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Salah</p><p id="dbSalah" class="text-xl font-extrabold text-red-500">44</p></div>
+          <div class="grid grid-cols-3 gap-2 md:gap-3 mb-4 md:mb-5">
+            <div class="bg-blue-50 rounded-lg p-2.5 md:p-3 text-center"><p class="text-[10px] md:text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Akurasi</p><p class="text-lg md:text-xl font-extrabold text-blue-600">91.3%</p></div>
+            <div class="bg-green-50 rounded-lg p-2.5 md:p-3 text-center"><p class="text-[10px] md:text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Benar</p><p class="text-lg md:text-xl font-extrabold text-green-600">456</p></div>
+            <div class="bg-red-50 rounded-lg p-2.5 md:p-3 text-center"><p class="text-[10px] md:text-[11px] text-gray-400 uppercase font-bold tracking-wide mb-1">Salah</p><p class="text-lg md:text-xl font-extrabold text-red-500">44</p></div>
           </div>
-          <div class="overflow-auto rounded-lg border border-gray-100 max-h-80">
-            <table class="w-full text-xs">
-              <thead class="sticky top-0"><tr class="bg-gray-50 border-b border-gray-100"><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-8">#</th><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase">Teks</th><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-24">Label Asli</th><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-24">Prediksi</th><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-20">Conf.</th><th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-16">Status</th></tr></thead>
+          <!-- Tabel scroll horizontal -->
+          <div class="overflow-auto rounded-lg border border-gray-100 max-h-80 -mx-1">
+            <table class="w-full text-xs min-w-[440px]">
+              <thead class="sticky top-0">
+                <tr class="bg-gray-50 border-b border-gray-100">
+                  <th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-8">#</th>
+                  <th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase">Teks</th>
+                  <th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-20">Label Asli</th>
+                  <th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-20">Prediksi</th>
+                  <th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-16">Conf.</th>
+                  <th class="px-3 py-2.5 text-left font-bold text-gray-400 uppercase w-14">Status</th>
+                </tr>
+              </thead>
               <tbody class="divide-y divide-gray-50">
-                <tr class="hover:bg-gray-50"><td class="px-3 py-2 text-gray-300">1</td><td class="px-3 py-2 text-gray-600 max-w-xs"><p class="line-clamp-2">pantai bagus bersih recommended keluarga</p></td><td class="px-3 py-2"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-50 text-green-600">positif</span></td><td class="px-3 py-2"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-50 text-green-600">positif</span></td><td class="px-3 py-2 text-gray-500">94%</td><td class="px-3 py-2"><span class="text-[10px] bg-green-50 text-green-600 font-semibold px-2 py-0.5 rounded-full">✓</span></td></tr>
-                <tr class="hover:bg-gray-50"><td class="px-3 py-2 text-gray-300">2</td><td class="px-3 py-2 text-gray-600 max-w-xs"><p class="line-clamp-2">sampah banyak jorok fasilitas buruk</p></td><td class="px-3 py-2"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-600">negatif</span></td><td class="px-3 py-2"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-600">negatif</span></td><td class="px-3 py-2 text-gray-500">88%</td><td class="px-3 py-2"><span class="text-[10px] bg-green-50 text-green-600 font-semibold px-2 py-0.5 rounded-full">✓</span></td></tr>
-                <tr class="hover:bg-gray-50 bg-red-50/30"><td class="px-3 py-2 text-gray-300">3</td><td class="px-3 py-2 text-gray-600 max-w-xs"><p class="line-clamp-2">pantai spesial</p></td><td class="px-3 py-2"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-yellow-50 text-yellow-600">netral</span></td><td class="px-3 py-2"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-50 text-green-600">positif</span></td><td class="px-3 py-2 text-gray-500">61%</td><td class="px-3 py-2"><span class="text-[10px] bg-red-50 text-red-600 font-semibold px-2 py-0.5 rounded-full">✗</span></td></tr>
+                <tr class="hover:bg-gray-50"><td class="px-3 py-2 text-gray-300">1</td><td class="px-3 py-2 text-gray-600"><p class="line-clamp-2">pantai bagus bersih recommended keluarga</p></td><td class="px-3 py-2"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-50 text-green-600">positif</span></td><td class="px-3 py-2"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-50 text-green-600">positif</span></td><td class="px-3 py-2 text-gray-500">94%</td><td class="px-3 py-2"><span class="text-[10px] bg-green-50 text-green-600 font-semibold px-2 py-0.5 rounded-full">✓</span></td></tr>
+                <tr class="hover:bg-gray-50"><td class="px-3 py-2 text-gray-300">2</td><td class="px-3 py-2 text-gray-600"><p class="line-clamp-2">sampah banyak jorok fasilitas buruk</p></td><td class="px-3 py-2"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-600">negatif</span></td><td class="px-3 py-2"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-600">negatif</span></td><td class="px-3 py-2 text-gray-500">88%</td><td class="px-3 py-2"><span class="text-[10px] bg-green-50 text-green-600 font-semibold px-2 py-0.5 rounded-full">✓</span></td></tr>
+                <tr class="hover:bg-gray-50 bg-red-50/30"><td class="px-3 py-2 text-gray-300">3</td><td class="px-3 py-2 text-gray-600"><p class="line-clamp-2">pantai spesial</p></td><td class="px-3 py-2"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-yellow-50 text-yellow-600">netral</span></td><td class="px-3 py-2"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-50 text-green-600">positif</span></td><td class="px-3 py-2 text-gray-500">61%</td><td class="px-3 py-2"><span class="text-[10px] bg-red-50 text-red-600 font-semibold px-2 py-0.5 rounded-full">✗</span></td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </div>
-      <div class="space-y-5">
-        <div class="bg-white border border-gray-200 rounded-xl p-5">
+
+      <!-- Panel kanan DB -->
+      <div class="space-y-3 md:space-y-5">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 md:p-5">
           <p class="font-bold text-sm mb-3">Alur Klasifikasi Web</p>
-          <div class="space-y-3">
-            <div class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 text-[11px] font-bold flex items-center justify-center shrink-0">1</span><div><p class="text-sm font-semibold">Upload Data</p><p class="text-xs text-gray-400">Upload CSV/Excel di menu Upload Data</p></div></div>
-            <div class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 text-[11px] font-bold flex items-center justify-center shrink-0">2</span><div><p class="text-sm font-semibold">Preprocessing</p><p class="text-xs text-gray-400">Jalankan preprocessing di menu Preprocessing</p></div></div>
-            <div class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 text-[11px] font-bold flex items-center justify-center shrink-0">3</span><div><p class="text-sm font-semibold">Klasifikasi</p><p class="text-xs text-gray-400">Pilih dataset di sini → Jalankan</p></div></div>
-            <div class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-green-50 text-green-600 text-[11px] font-bold flex items-center justify-center shrink-0">✓</span><div><p class="text-sm font-semibold">Hasil</p><p class="text-xs text-gray-400">Lihat prediksi & akurasi real-time</p></div></div>
+          <div class="space-y-2.5 md:space-y-3">
+            <div class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 text-[11px] font-bold flex items-center justify-center shrink-0">1</span><div><p class="text-xs md:text-sm font-semibold">Upload Data</p><p class="text-[11px] md:text-xs text-gray-400">Upload CSV/Excel di menu Upload Data</p></div></div>
+            <div class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 text-[11px] font-bold flex items-center justify-center shrink-0">2</span><div><p class="text-xs md:text-sm font-semibold">Preprocessing</p><p class="text-[11px] md:text-xs text-gray-400">Jalankan preprocessing di menu Preprocessing</p></div></div>
+            <div class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 text-[11px] font-bold flex items-center justify-center shrink-0">3</span><div><p class="text-xs md:text-sm font-semibold">Klasifikasi</p><p class="text-[11px] md:text-xs text-gray-400">Pilih dataset di sini → Jalankan</p></div></div>
+            <div class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-green-50 text-green-600 text-[11px] font-bold flex items-center justify-center shrink-0">✓</span><div><p class="text-xs md:text-sm font-semibold">Hasil</p><p class="text-[11px] md:text-xs text-gray-400">Lihat prediksi & akurasi real-time</p></div></div>
           </div>
         </div>
-        <div class="bg-blue-50 border border-blue-100 rounded-xl p-5">
+        <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 md:p-5">
           <p class="text-sm font-bold text-blue-700 mb-2">⚠️ Perhatian</p>
           <ul class="text-xs text-blue-600 space-y-1.5"><li>• Dataset harus sudah dipreprocessing dulu</li><li>• Model & vectorizer harus ada di folder yang benar</li><li>• Hasil prediksi berdasarkan model yang sudah ditraining</li></ul>
         </div>
@@ -100,52 +159,63 @@
     </div>
   </div>
 
-  <!-- Panel Prediksi -->
+  <!-- ===== PANEL PREDIKSI ===== -->
   <div id="panel-prediksi" class="hidden">
-    <div class="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-5">
-      <div class="space-y-5">
-        <div class="bg-white border border-gray-200 rounded-xl p-6">
+    <div class="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-4 md:gap-5">
+      <div class="space-y-4 md:space-y-5">
+
+        <!-- Input -->
+        <div class="bg-white border border-gray-200 rounded-xl p-4 md:p-6">
           <p class="font-bold mb-1">Prediksi Teks Baru</p>
           <p class="text-gray-400 text-xs mb-4">Masukkan teks ulasan untuk diprediksi sentimennya</p>
           <textarea id="inputTeks" rows="4" placeholder="Contoh: Pantai ini sangat bagus, pasirnya putih bersih..."
                     class="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition resize-none mb-4"></textarea>
           <div id="predAlert" class="hidden mb-4 flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium bg-red-50 border border-red-200 text-red-700"></div>
-          <button onclick="runPrediksi()" class="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-sm transition">
+          <button onclick="runPrediksi()"
+                  class="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 md:py-2.5 bg-blue-600 hover:bg-blue-700 active:scale-[.98] text-white font-bold rounded-lg text-sm transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             Prediksi Sentimen
           </button>
         </div>
-        <div id="predHasilSection" class="hidden bg-white border border-gray-200 rounded-xl p-6">
-          <p class="font-bold mb-5">Hasil Prediksi</p>
-          <div class="flex items-center justify-center mb-6 p-6 bg-gray-50 rounded-xl gap-5">
-            <div id="predEmoji" class="text-6xl"></div>
-            <div><p id="predLabel" class="text-3xl font-extrabold capitalize"></p><p id="predConf" class="text-sm text-gray-400 mt-1"></p></div>
+
+        <!-- Hasil prediksi -->
+        <div id="predHasilSection" class="hidden bg-white border border-gray-200 rounded-xl p-4 md:p-6">
+          <p class="font-bold mb-4 md:mb-5">Hasil Prediksi</p>
+          <div class="flex items-center justify-center mb-5 md:mb-6 p-4 md:p-6 bg-gray-50 rounded-xl gap-4 md:gap-5">
+            <div id="predEmoji" class="text-5xl md:text-6xl"></div>
+            <div><p id="predLabel" class="text-2xl md:text-3xl font-extrabold capitalize"></p><p id="predConf" class="text-xs md:text-sm text-gray-400 mt-1"></p></div>
           </div>
           <div id="predProbaSection" class="space-y-2 mb-4"></div>
-          <div class="bg-gray-50 rounded-lg p-4"><p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide mb-1.5">Teks setelah preprocessing</p><p id="predTeksPrep" class="text-xs text-gray-600 font-mono break-all"></p></div>
+          <div class="bg-gray-50 rounded-lg p-3 md:p-4">
+            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wide mb-1.5">Teks setelah preprocessing</p>
+            <p id="predTeksPrep" class="text-xs text-gray-600 font-mono break-all"></p>
+          </div>
         </div>
       </div>
-      <div class="space-y-5">
-        <div class="bg-white border border-gray-200 rounded-xl p-5">
+
+      <!-- Panel kanan Prediksi -->
+      <div class="space-y-3 md:space-y-5">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 md:p-5">
           <p class="font-bold text-sm mb-3">Info Model</p>
-          <div class="space-y-2.5 text-sm">
+          <div class="space-y-2 md:space-y-2.5 text-xs md:text-sm">
             <div class="flex justify-between"><span class="text-gray-400">Algoritma</span><span class="font-semibold">SVM Linear</span></div>
             <div class="flex justify-between"><span class="text-gray-400">Balancing</span><span class="font-semibold">SMOTE</span></div>
             <div class="flex justify-between"><span class="text-gray-400">Akurasi</span><span class="font-semibold text-blue-600">91.3%</span></div>
           </div>
         </div>
-        <div class="bg-white border border-gray-200 rounded-xl p-5">
+        <div class="bg-white border border-gray-200 rounded-xl p-4 md:p-5">
           <p class="font-bold text-sm mb-3">Contoh Teks</p>
           <div class="space-y-2">
-            <button onclick="setContoh('Pantai ini sangat indah dan bersih, recommended buat liburan keluarga!')" class="w-full text-left text-xs p-2.5 bg-green-50 hover:bg-green-100 text-green-700 rounded-lg transition">😊 "Pantai ini sangat indah dan bersih..."</button>
-            <button onclick="setContoh('Pantainya kotor sekali, banyak sampah berserakan dan fasilitasnya sangat buruk')" class="w-full text-left text-xs p-2.5 bg-red-50 hover:bg-red-100 text-red-700 rounded-lg transition">😞 "Pantainya kotor sekali, banyak sampah..."</button>
-            <button onclick="setContoh('Pantainya biasa saja, tidak ada yang istimewa')" class="w-full text-left text-xs p-2.5 bg-yellow-50 hover:bg-yellow-100 text-yellow-700 rounded-lg transition">😐 "Pantainya biasa saja, tidak ada..."</button>
+            <button onclick="setContoh('Pantai ini sangat indah dan bersih, recommended buat liburan keluarga!')" class="w-full text-left text-xs p-2.5 bg-green-50 hover:bg-green-100 active:scale-[.98] text-green-700 rounded-lg transition">😊 "Pantai ini sangat indah dan bersih..."</button>
+            <button onclick="setContoh('Pantainya kotor sekali, banyak sampah berserakan dan fasilitasnya sangat buruk')" class="w-full text-left text-xs p-2.5 bg-red-50 hover:bg-red-100 active:scale-[.98] text-red-700 rounded-lg transition">😞 "Pantainya kotor sekali, banyak sampah..."</button>
+            <button onclick="setContoh('Pantainya biasa saja, tidak ada yang istimewa')" class="w-full text-left text-xs p-2.5 bg-yellow-50 hover:bg-yellow-100 active:scale-[.98] text-yellow-700 rounded-lg transition">😐 "Pantainya biasa saja, tidak ada..."</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 </main>
+
 <script>
   function switchTab(tab) {
     ['db','prediksi'].forEach(t => {
@@ -154,39 +224,42 @@
       if (t===tab) { btn.classList.add('bg-white','shadow-sm','text-blue-600'); btn.classList.remove('text-gray-500'); }
       else { btn.classList.remove('bg-white','shadow-sm','text-blue-600'); btn.classList.add('text-gray-500'); }
     });
+    // Scroll ke atas saat ganti tab di mobile
+    if (window.innerWidth < 768) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function runKlasifikasi() {
     const id = document.getElementById('dbDatasetSelect').value;
     if (!id) { showAlert('dbAlert','danger','Pilih dataset terlebih dahulu.'); return; }
     const btn = document.getElementById('btnKlasifikasi');
-    btn.disabled=true; btn.textContent='Memproses...';
+    btn.disabled = true; btn.textContent = 'Memproses...';
     setTimeout(() => {
-      btn.disabled=false; btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Jalankan Klasifikasi';
+      btn.disabled = false;
+      btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Jalankan Klasifikasi';
       showAlert('dbAlert','success','Klasifikasi selesai! Akurasi: 91.3%');
       document.getElementById('dbHasilSection').classList.remove('hidden');
       document.getElementById('btnDlCSV').classList.remove('hidden');
     }, 2000);
   }
 
-  function setContoh(t) { document.getElementById('inputTeks').value=t; document.getElementById('predHasilSection').classList.add('hidden'); }
+  function setContoh(t) {
+    document.getElementById('inputTeks').value = t;
+    document.getElementById('predHasilSection').classList.add('hidden');
+  }
 
   function runPrediksi() {
     const teks = document.getElementById('inputTeks').value.trim();
     if (!teks) { document.getElementById('predAlert').textContent='Masukkan teks terlebih dahulu.'; document.getElementById('predAlert').classList.remove('hidden'); return; }
     document.getElementById('predAlert').classList.add('hidden');
-    // Mock prediksi
     const lower = teks.toLowerCase();
     let pred = 'netral', emoji = '😐', color = 'text-yellow-500';
-    const posWords = ['bagus','indah','bersih','recommended','keren','suka','mantap','luar biasa'];
-    const negWords = ['kotor','buruk','jorok','jelek','sampah','kecewa','parah'];
-    if (posWords.some(w=>lower.includes(w))) { pred='positif'; emoji='😊'; color='text-green-600'; }
-    else if (negWords.some(w=>lower.includes(w))) { pred='negatif'; emoji='😞'; color='text-red-500'; }
-    document.getElementById('predEmoji').textContent=emoji;
-    document.getElementById('predLabel').className=`text-3xl font-extrabold capitalize ${color}`;
-    document.getElementById('predLabel').textContent=pred.charAt(0).toUpperCase()+pred.slice(1);
-    document.getElementById('predConf').textContent='Confidence: 87%';
-    document.getElementById('predTeksPrep').textContent=teks.toLowerCase().replace(/[^a-z\s]/g,'').trim();
+    if (['bagus','indah','bersih','recommended','keren','suka','mantap','luar biasa'].some(w=>lower.includes(w))) { pred='positif'; emoji='😊'; color='text-green-600'; }
+    else if (['kotor','buruk','jorok','jelek','sampah','kecewa','parah'].some(w=>lower.includes(w))) { pred='negatif'; emoji='😞'; color='text-red-500'; }
+    document.getElementById('predEmoji').textContent = emoji;
+    document.getElementById('predLabel').className = `text-2xl md:text-3xl font-extrabold capitalize ${color}`;
+    document.getElementById('predLabel').textContent = pred.charAt(0).toUpperCase()+pred.slice(1);
+    document.getElementById('predConf').textContent = 'Confidence: 87%';
+    document.getElementById('predTeksPrep').textContent = teks.toLowerCase().replace(/[^a-z\s]/g,'').trim();
     const proba = pred==='positif'?{positif:87,negatif:8,netral:5}:pred==='negatif'?{negatif:87,positif:5,netral:8}:{netral:70,positif:18,negatif:12};
     const ps = document.getElementById('predProbaSection'); ps.innerHTML='';
     Object.entries(proba).sort((a,b)=>b[1]-a[1]).forEach(([lbl,pct])=>{
@@ -194,13 +267,29 @@
       ps.innerHTML+=`<div class="mb-2"><div class="flex justify-between text-xs mb-1"><span class="font-semibold capitalize">${lbl}</span><span class="font-bold">${pct}%</span></div><div class="h-2 bg-gray-100 rounded-full overflow-hidden"><div class="h-full ${c} rounded-full" style="width:${pct}%"></div></div></div>`;
     });
     document.getElementById('predHasilSection').classList.remove('hidden');
+    if (window.innerWidth < 768) document.getElementById('predHasilSection').scrollIntoView({ behavior:'smooth', block:'start' });
   }
 
   function showAlert(id,type,msg) {
-    const el=document.getElementById(id);
-    el.className=`flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium ${type==='success'?'bg-green-50 border border-green-200 text-green-700':'bg-red-50 border border-red-200 text-red-700'}`;
-    el.textContent=msg; el.classList.remove('hidden');
+    const el = document.getElementById(id);
+    el.className = `flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium ${type==='success'?'bg-green-50 border border-green-200 text-green-700':'bg-red-50 border border-red-200 text-red-700'}`;
+    el.textContent = msg; el.classList.remove('hidden');
   }
+
+  function openSidebar() {
+    const sb = document.getElementById('sidebar'), ov = document.getElementById('sidebarOverlay');
+    sb.classList.remove('-translate-x-full');
+    ov.classList.remove('hidden');
+    requestAnimationFrame(() => ov.classList.remove('opacity-0'));
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+    const sb = document.getElementById('sidebar'), ov = document.getElementById('sidebarOverlay');
+    sb.classList.add('-translate-x-full');
+    ov.classList.add('opacity-0');
+    setTimeout(() => { ov.classList.add('hidden'); document.body.style.overflow = ''; }, 250);
+  }
+  window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeSidebar(); });
 </script>
 </body>
 </html>
